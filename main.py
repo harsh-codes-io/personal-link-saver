@@ -31,10 +31,7 @@ def add_link(links:list) -> None:
             if not category:
                 print("\ncategory can not be empty\n")
 
-        if links:
-            new_id = max(link['id'] for link in links) + 1
-        else:
-            new_id = 1
+        new_id = generate_id(links)
 
         link["id"] = new_id
         link["title"] = title
@@ -103,6 +100,12 @@ def is_valid_url(url: str) -> bool:
         return True
     else:
         return False
+
+def generate_id(links: list):
+    if links:
+        return max(link['id'] for link in links) + 1
+    else:
+        return 1
     
 
 def main():
